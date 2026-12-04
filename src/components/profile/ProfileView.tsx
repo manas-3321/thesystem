@@ -15,8 +15,13 @@ import {
   Upload,
   Bell,
   AlertTriangle,
-  RotateCcw
+  RotateCcw,
+  SkipBack,
+  SkipForward,
+  Play,
+  Pause
 } from 'lucide-react';
+import { BGM_PLAYLIST } from '../../config/audioPlaylist';
 import { useHaptics } from '../../hooks/useHaptics';
 import { exportSystemData, importSystemData } from '../../utils/backup';
 import { requestNotificationPermission, isNotificationGranted, sendSystemNotification } from '../../utils/notifications';
@@ -30,12 +35,19 @@ export const ProfileView: React.FC = () => {
     claimAchievement,
     bgmPlaying,
     bgmVolume,
+    bgmTrackIndex,
     toggleBgm,
     setBgmVolume,
+    nextBgmTrack,
+    prevBgmTrack,
+    setBgmTrackIndex,
     isMuted,
     toggleMute,
     resetToDefaults
   } = useSystemStore();
+
+  const safeTrackIndex = ((bgmTrackIndex % BGM_PLAYLIST.length) + BGM_PLAYLIST.length) % BGM_PLAYLIST.length;
+  const activeTrack = BGM_PLAYLIST[safeTrackIndex];
 
   const haptics = useHaptics();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -383,31 +395,80 @@ export const ProfileView: React.FC = () => {
                 Audio Ambience & Sound Effects
               </h3>
 
-              {/* BGM Ambient Player */}
-              <div className="p-3 rounded-xl bg-black/40 border border-white/[0.06] space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-semibold text-white block">
-                      Background Music (Solo Leveling Theme)
+              {/* BGM Ambient Playlist Player */}
+              <div className="p-3 rounded-xl bg-black/40 border border-white/[0.06] space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-white block truncate">
+                      {activeTrack.title}
                     </span>
-                    <span className="text-[11px] text-slate-400">
-                      Looping track in medium volume
+                    <span className="text-[11px] text-sky-300/80 block">
+                      Track {safeTrackIndex + 1} of {BGM_PLAYLIST.length} • Sequential Loop
                     </span>
                   </div>
-                  <button
-                    onClick={toggleBgm}
-                    className={`px-3 py-1 rounded-xl text-xs font-medium border transition-all active:scale-95 ${
-                      bgmPlaying
-                        ? 'bg-sky-500/25 border-sky-400/50 text-sky-200 shadow-[0_0_12px_rgba(56,189,248,0.35)]'
-                        : 'bg-white/[0.04] border-white/10 text-slate-400'
-                    }`}
-                  >
-                    {bgmPlaying ? 'Playing' : 'Paused'}
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      onClick={prevBgmTrack}
+                      aria-label="Previous Track"
+                      className="w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 flex items-center justify-center text-slate-300 transition-all active:scale-95"
+                    >
+                      <SkipBack size={13} />
+                    </button>
+                    <button
+                      onClick={toggleBgm}
+                      aria-label={bgmPlaying ? 'Pause Music' : 'Play Music'}
+                      className={`px-2.5 h-8 rounded-xl text-xs font-medium border flex items-center gap-1 transition-all active:scale-95 ${
+                        bgmPlaying
+                          ? 'bg-sky-500/25 border-sky-400/50 text-sky-200 shadow-[0_0_12px_rgba(56,189,248,0.35)]'
+                          : 'bg-white/[0.04] border-white/10 text-slate-400'
+                      }`}
+                    >
+                      {bgmPlaying ? <Pause size={13} /> : <Play size={13} />}
+                      <span>{bgmPlaying ? 'Playing' : 'Paused'}</span>
+                    </button>
+                    <button
+                      onClick={nextBgmTrack}
+                      aria-label="Next Track"
+                      className="w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 flex items-center justify-center text-slate-300 transition-all active:scale-95"
+                    >
+                      <SkipForward size={13} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* 5-Track Playlist Selector */}
+                <div className="space-y-1">
+                  {BGM_PLAYLIST.map((track, idx) => {
+                    const isCurrent = idx === safeTrackIndex;
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => setBgmTrackIndex(idx)}
+                        className={`w-full px-2.5 py-1.5 rounded-lg border text-left flex items-center justify-between transition-all ${
+                          isCurrent
+                            ? 'bg-sky-500/20 border-sky-400/45 text-sky-100'
+                            : 'bg-white/[0.02] border-white/[0.04] text-slate-400 hover:bg-white/[0.05] hover:text-slate-200'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className={`font-mono text-[10px] w-4 ${isCurrent ? 'text-sky-300 font-semibold' : 'text-slate-500'}`}>
+                            0{idx + 1}
+                          </span>
+                          <span className="text-[11px] font-medium truncate">
+                            {track.title}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-slate-500 shrink-0 ml-2">
+                          {isCurrent && bgmPlaying ? 'Active' : track.subtitle}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* Volume Slider */}
-                <div className="space-y-1">
+                <div className="space-y-1 pt-0.5">
                   <div className="flex justify-between text-[11px] font-mono text-slate-400">
                     <span>Music Volume</span>
                     <span className="text-sky-300">{Math.round(bgmVolume * 100)}%</span>

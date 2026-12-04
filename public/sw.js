@@ -1,5 +1,5 @@
 // THE SYSTEM - Service Worker for Full Offline PWA Support
-const CACHE_NAME = 'the-system-v1';
+const CACHE_NAME = 'the-system-v2';
 
 const STATIC_ASSETS = [
   '/',
@@ -8,7 +8,11 @@ const STATIC_ASSETS = [
   '/favicon.svg',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg',
-  '/audio/bgm.mp3'
+  '/audio/bgm.mp3',
+  '/audio/bgm-2.mp3',
+  '/audio/bgm-3.mp3',
+  '/audio/bgm-4.mp3',
+  '/audio/bgm-5.mp3'
 ];
 
 self.addEventListener('install', (event) => {

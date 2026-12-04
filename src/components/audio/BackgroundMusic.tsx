@@ -1,11 +1,21 @@
 import React, { useEffect, useRef } from 'react';
 import { useSystemStore } from '../../store/useSystemStore';
+import { BGM_PLAYLIST } from '../../config/audioPlaylist';
 
 const UNLOCK_EVENTS = ['click', 'touchend', 'mousedown', 'keydown'] as const;
 
 export const BackgroundMusic: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const { bgmPlaying, bgmVolume, setBgmAutoplayBlocked } = useSystemStore();
+  const {
+    bgmPlaying,
+    bgmVolume,
+    bgmTrackIndex,
+    nextBgmTrack,
+    setBgmAutoplayBlocked,
+  } = useSystemStore();
+
+  const safeIndex = ((bgmTrackIndex % BGM_PLAYLIST.length) + BGM_PLAYLIST.length) % BGM_PLAYLIST.length;
+  const currentTrack = BGM_PLAYLIST[safeIndex];
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -55,7 +65,7 @@ export const BackgroundMusic: React.FC = () => {
       });
     };
 
-    const attemptAutoPlay = () => {
+    const attemptPlay = () => {
       if (!useSystemStore.getState().bgmPlaying) return;
       audio.muted = false;
       audio.volume = useSystemStore.getState().bgmVolume;
@@ -79,9 +89,13 @@ export const BackgroundMusic: React.FC = () => {
     };
 
     if (bgmPlaying) {
-      attemptAutoPlay();
-      // Retry automatically once media metadata/audio frames finish loading
-      audio.addEventListener('canplay', attemptAutoPlay, { once: true });
+      // Load the new track source cleanly when switching songs
+      if (audio.getAttribute('data-loaded-src') !== currentTrack.src) {
+        audio.setAttribute('data-loaded-src', currentTrack.src);
+        audio.load();
+      }
+      attemptPlay();
+      audio.addEventListener('canplay', attemptPlay, { once: true });
     } else {
       audio.pause();
       setBgmAutoplayBlocked(false);
@@ -90,10 +104,10 @@ export const BackgroundMusic: React.FC = () => {
 
     return () => {
       cancelled = true;
-      audio.removeEventListener('canplay', attemptAutoPlay);
+      audio.removeEventListener('canplay', attemptPlay);
       removeUnlockListeners();
     };
-  }, [bgmPlaying, setBgmAutoplayBlocked]);
+  }, [bgmPlaying, currentTrack.src, setBgmAutoplayBlocked]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -104,11 +118,18 @@ export const BackgroundMusic: React.FC = () => {
   return (
     <audio
       ref={audioRef}
-      src="/audio/bgm.mp3"
+      src={currentTrack.src}
       autoPlay
-      loop
       playsInline
       preload="auto"
+      onEnded={() => {
+        // Play next track in sequence; wraps cleanly from track 5 back to track 1
+        nextBgmTrack();
+      }}
+      onError={() => {
+        // Fallback: advance if current audio fails to decode
+        nextBgmTrack();
+      }}
       style={{ display: 'none' }}
     />
   );

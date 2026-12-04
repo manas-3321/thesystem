@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Player, StatType, TabType, Quest, ShopItem, Title, Achievement, PurchaseRecord, Stats, SkillNode, Rune } from '../types/system';
 import { GAME_RULES } from '../config/gameRules';
+import { BGM_PLAYLIST } from '../config/audioPlaylist';
 import {
   INITIAL_PLAYER,
   INITIAL_DAILY_QUESTS,
@@ -41,6 +42,7 @@ interface SystemStore {
   isMuted: boolean;
   bgmPlaying: boolean;
   bgmVolume: number;
+  bgmTrackIndex: number;
   bgmAutoplayBlocked: boolean;
   levelUpModal: LevelUpInfo | null;
   statIncreaseNotice: StatIncreaseNotice | null;
@@ -63,6 +65,9 @@ interface SystemStore {
   toggleBgm: () => void;
   setBgmPlaying: (playing: boolean) => void;
   setBgmVolume: (volume: number) => void;
+  nextBgmTrack: () => void;
+  prevBgmTrack: () => void;
+  setBgmTrackIndex: (index: number) => void;
   setBgmAutoplayBlocked: (blocked: boolean) => void;
   importFullBackup: (data: Partial<SystemStore>) => boolean;
   updatePlayerProfile: (updates: Partial<Pick<Player, 'name' | 'job'>>) => void;
@@ -133,6 +138,7 @@ export const useSystemStore = create<SystemStore>()(
       isMuted: false,
       bgmPlaying: true,
       bgmVolume: 0.35,
+      bgmTrackIndex: 0,
       bgmAutoplayBlocked: false,
       levelUpModal: null,
       statIncreaseNotice: null,
@@ -177,6 +183,23 @@ export const useSystemStore = create<SystemStore>()(
       setBgmVolume: (volume: number) => {
         const clamped = Math.max(0, Math.min(1, volume));
         set({ bgmVolume: clamped });
+      },
+
+      nextBgmTrack: () => {
+        set((s) => ({
+          bgmTrackIndex: (s.bgmTrackIndex + 1) % BGM_PLAYLIST.length,
+        }));
+      },
+
+      prevBgmTrack: () => {
+        set((s) => ({
+          bgmTrackIndex: (s.bgmTrackIndex - 1 + BGM_PLAYLIST.length) % BGM_PLAYLIST.length,
+        }));
+      },
+
+      setBgmTrackIndex: (index: number) => {
+        const safeIndex = ((index % BGM_PLAYLIST.length) + BGM_PLAYLIST.length) % BGM_PLAYLIST.length;
+        set({ bgmTrackIndex: safeIndex, bgmPlaying: true, bgmAutoplayBlocked: false });
       },
 
       setBgmAutoplayBlocked: (blocked: boolean) => {
@@ -949,6 +972,7 @@ export const useSystemStore = create<SystemStore>()(
           emergencyQuests: INITIAL_EMERGENCY_QUESTS,
           bgmPlaying: true,
           bgmVolume: 0.35,
+          bgmTrackIndex: 0,
         });
       },
     }),
@@ -964,6 +988,7 @@ export const useSystemStore = create<SystemStore>()(
         isMuted: state.isMuted,
         bgmPlaying: state.bgmPlaying,
         bgmVolume: state.bgmVolume,
+        bgmTrackIndex: state.bgmTrackIndex,
         shopItems: state.shopItems,
         purchaseHistory: state.purchaseHistory,
         titles: state.titles,
