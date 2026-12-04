@@ -3,7 +3,7 @@ import { soundEngine } from '../../utils/audio';
 import { useHaptics } from '../../hooks/useHaptics';
 
 interface GlowButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'violet' | 'rose' | 'amber' | 'ghost' | 'cyan';
+  variant?: 'blue' | 'violet' | 'rose' | 'amber' | 'ghost' | 'cyan';
   size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
   soundType?: 'click' | 'stat';
@@ -11,7 +11,7 @@ interface GlowButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> 
 
 export const GlowButton: React.FC<GlowButtonProps> = ({
   children,
-  variant = 'violet',
+  variant = 'blue',
   size = 'md',
   fullWidth = false,
   soundType = 'click',
@@ -33,13 +33,14 @@ export const GlowButton: React.FC<GlowButtonProps> = ({
     onClick?.(e);
   };
 
+  const normalizedVariant = variant === 'violet' || variant === 'cyan' ? 'blue' : variant;
+
   const variantStyles = {
-    violet: 'bg-violet-600/30 text-violet-200 border-violet-500/40 hover:bg-violet-600/40 hover:border-violet-400 active:bg-violet-600/50 shadow-[0_0_20px_rgba(139,92,246,0.25)]',
+    blue: 'bg-sky-500/25 text-sky-100 border-sky-400/50 hover:bg-sky-500/35 hover:border-sky-300 active:bg-sky-500/45 shadow-[0_0_22px_rgba(14,165,233,0.32)]',
     rose: 'bg-rose-500/20 text-rose-200 border-rose-500/40 hover:bg-rose-500/30 hover:border-rose-400 active:bg-rose-500/40 shadow-[0_0_20px_rgba(244,63,94,0.25)]',
     amber: 'bg-amber-500/20 text-amber-200 border-amber-500/40 hover:bg-amber-500/30 hover:border-amber-400 active:bg-amber-500/40 shadow-[0_0_20px_rgba(251,191,36,0.2)]',
-    cyan: 'bg-violet-600/30 text-violet-200 border-violet-500/40 hover:bg-violet-600/40',
     ghost: 'bg-white/[0.04] text-slate-300 border-white/[0.08] hover:bg-white/[0.08] hover:text-white',
-  }[variant];
+  }[normalizedVariant];
 
   const sizeStyles = {
     sm: 'text-xs py-2 px-3.5 min-h-[38px] rounded-lg',

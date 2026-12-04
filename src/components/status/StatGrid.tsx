@@ -33,8 +33,8 @@ export const StatGrid: React.FC<StatGridProps> = ({ stats, unspentPoints, onAllo
             key={statKey}
             className={`flex items-center justify-between p-2.5 px-3 rounded-xl bg-white/[0.03] border transition-all duration-200 ${
               canUpgrade
-                ? 'border-violet-500/40 hover:border-violet-400/80 shadow-[0_0_12px_rgba(139,92,246,0.15)]'
-                : 'border-white/[0.05]'
+                ? 'border-sky-400/45 hover:border-sky-300/80 shadow-[0_0_14px_rgba(56,189,248,0.2)]'
+                : 'border-white/[0.06]'
             }`}
           >
             {/* Stat Details */}
@@ -77,7 +77,7 @@ export const StatGrid: React.FC<StatGridProps> = ({ stats, unspentPoints, onAllo
                 aria-label={`Add 1 point to ${meta.name}`}
                 className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-all duration-200 active:scale-95 ${
                   canUpgrade
-                    ? 'bg-violet-600/30 border-violet-400 text-violet-200 shadow-[0_0_12px_rgba(167,139,250,0.5)] hover:bg-violet-600/50 animate-pulse'
+                    ? 'bg-sky-500/30 border-sky-400 text-sky-100 shadow-[0_0_14px_rgba(56,189,248,0.6)] hover:bg-sky-500/50 animate-pulse'
                     : 'bg-white/[0.02] border-white/[0.04] text-slate-600 opacity-25 cursor-not-allowed'
                 }`}
               >

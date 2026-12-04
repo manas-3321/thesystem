@@ -36,6 +36,34 @@ export const GAME_RULES = {
     return 'E';
   },
 
+  // System-assigned Daily Quest rewards (not user-editable)
+  calculateDailyQuestReward: (
+    targetCount: number,
+    step: number
+  ): { xpReward: number; goldReward: number } => {
+    const steps = Math.max(1, Math.ceil(targetCount / Math.max(1, step)));
+    const xpReward = Math.min(80, Math.max(25, 25 + steps * 2));
+    const goldReward = Math.min(100, Math.max(30, 30 + Math.round(steps * 2.5)));
+    return { xpReward, goldReward };
+  },
+
+  // System-assigned Emergency & Boss Quest rewards (not user-editable)
+  calculateEmergencyQuestReward: (
+    isBoss: boolean,
+    targetCount: number,
+    step: number
+  ): { xpReward: number; goldReward: number } => {
+    const steps = Math.max(1, Math.ceil(targetCount / Math.max(1, step)));
+    if (isBoss) {
+      const xpReward = Math.min(1000, Math.max(500, 450 + steps * 15));
+      const goldReward = Math.min(1250, Math.max(600, 550 + steps * 20));
+      return { xpReward, goldReward };
+    }
+    const xpReward = Math.min(500, Math.max(250, 220 + steps * 10));
+    const goldReward = Math.min(600, Math.max(300, 260 + steps * 12));
+    return { xpReward, goldReward };
+  },
+
   // Penalty quest generator formulas
   PENALTY: {
     baseWorkloadMultiplier: 1.5,
@@ -85,17 +113,17 @@ export const GAME_RULES = {
     };
   },
 
-  // Rank styling info (Violet aesthetic)
+  // Rank styling info (Bright Blue Solo Leveling aesthetic)
   RANK_DETAILS: {
-    E: { label: 'E-Rank', color: '#94A3B8', glow: 'rgba(148, 163, 184, 0.3)', bg: 'rgba(30, 41, 59, 0.6)' },
-    D: { label: 'D-Rank', color: '#60A5FA', glow: 'rgba(96, 165, 250, 0.3)', bg: 'rgba(30, 58, 138, 0.6)' },
-    C: { label: 'C-Rank', color: '#34D399', glow: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(6, 78, 59, 0.6)' },
-    B: { label: 'B-Rank', color: '#A78BFA', glow: 'rgba(167, 139, 250, 0.4)', bg: 'rgba(76, 29, 149, 0.6)' },
-    A: { label: 'A-Rank', color: '#E879F9', glow: 'rgba(232, 121, 249, 0.4)', bg: 'rgba(112, 26, 117, 0.6)' },
-    S: { label: 'S-Rank', color: '#FBBF24', glow: 'rgba(251, 191, 36, 0.5)', bg: 'rgba(120, 53, 15, 0.6)' },
+    E: { label: 'E-Rank', color: '#94A3B8', glow: 'rgba(148, 163, 184, 0.35)', bg: 'rgba(15, 30, 58, 0.7)' },
+    D: { label: 'D-Rank', color: '#60A5FA', glow: 'rgba(96, 165, 250, 0.45)', bg: 'rgba(23, 55, 122, 0.65)' },
+    C: { label: 'C-Rank', color: '#34D399', glow: 'rgba(52, 211, 153, 0.4)', bg: 'rgba(6, 78, 59, 0.6)' },
+    B: { label: 'B-Rank', color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.5)', bg: 'rgba(12, 74, 110, 0.7)' },
+    A: { label: 'A-Rank', color: '#22D3EE', glow: 'rgba(34, 211, 238, 0.55)', bg: 'rgba(8, 51, 88, 0.75)' },
+    S: { label: 'S-Rank', color: '#FBBF24', glow: 'rgba(251, 191, 36, 0.55)', bg: 'rgba(120, 53, 15, 0.65)' },
   } as Record<Rank, { label: string; color: string; glow: string; bg: string }>,
 
-  // Metadata for the 5 stats with refined violet palette
+  // Metadata for the 5 stats with vibrant luminous blue palette
   STAT_META: {
     STR: {
       name: 'Strength',
@@ -113,19 +141,19 @@ export const GAME_RULES = {
       name: 'Agility',
       code: 'AGI',
       description: 'Speed, running, cardio & reflexes',
-      color: '#38BDF8',
+      color: '#60A5FA',
     },
     INT: {
       name: 'Intelligence',
       code: 'INT',
       description: 'Deep coding, learning, problem solving',
-      color: '#A78BFA',
+      color: '#38BDF8',
     },
     PER: {
       name: 'Perception',
       code: 'PER',
       description: 'Meditation, mindfulness, sensory focus',
-      color: '#E879F9',
+      color: '#22D3EE',
     },
   } as Record<StatType, { name: string; code: string; description: string; color: string }>,
 };

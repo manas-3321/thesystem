@@ -93,7 +93,7 @@ export const PenaltyQuestCard: React.FC<PenaltyQuestCardProps> = ({
           {isFinished ? (
             <GlowButton
               fullWidth
-              variant="violet"
+              variant="blue"
               size="md"
               onClick={onClear}
               className="border-emerald-500/40 text-emerald-300 bg-emerald-500/20 hover:bg-emerald-500/30"

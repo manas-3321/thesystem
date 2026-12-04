@@ -39,9 +39,9 @@ export const StatusWindow: React.FC = () => {
           className="px-3 py-0.5 rounded-full font-medium text-xs tracking-wide border shadow-xs"
           style={{
             color: rankInfo.color,
-            borderColor: `${rankInfo.color}50`,
+            borderColor: `${rankInfo.color}60`,
             backgroundColor: rankInfo.bg,
-            boxShadow: `0 0 12px ${rankInfo.glow}`,
+            boxShadow: `0 0 14px ${rankInfo.glow}`,
           }}
         >
           {rankInfo.label}
@@ -49,7 +49,7 @@ export const StatusWindow: React.FC = () => {
       </div>
 
       {/* Main Profile Info Card */}
-      <HudCard variant="violet" className="p-4 pt-4">
+      <HudCard variant="blue" className="p-4 pt-4">
         <div className="flex justify-between items-start mb-3.5">
           <div className="flex-1 pr-3">
             {isEditingProfile ? (
@@ -60,7 +60,7 @@ export const StatusWindow: React.FC = () => {
                     type="text"
                     value={editedName}
                     onChange={(e) => setEditedName(e.target.value)}
-                    className="w-full bg-black/40 border border-violet-500/40 px-2.5 py-1.5 text-sm text-white rounded-lg focus:outline-none focus:border-violet-400"
+                    className="w-full bg-black/40 border border-sky-400/45 px-2.5 py-1.5 text-sm text-white rounded-lg focus:outline-none focus:border-sky-300"
                     placeholder="Hunter Name"
                   />
                 </div>
@@ -70,14 +70,14 @@ export const StatusWindow: React.FC = () => {
                     type="text"
                     value={editedJob}
                     onChange={(e) => setEditedJob(e.target.value)}
-                    className="w-full bg-black/40 border border-violet-500/40 px-2.5 py-1.5 text-xs text-slate-200 rounded-lg focus:outline-none focus:border-violet-400"
+                    className="w-full bg-black/40 border border-sky-400/45 px-2.5 py-1.5 text-xs text-slate-200 rounded-lg focus:outline-none focus:border-sky-300"
                     placeholder="e.g. Developer, Student, Runner"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-1">
                   <button
                     onClick={handleSaveProfile}
-                    className="flex items-center gap-1 px-3 py-1 bg-violet-600/30 border border-violet-400 text-violet-200 text-xs rounded-lg hover:bg-violet-600/50"
+                    className="flex items-center gap-1 px-3 py-1 bg-sky-500/25 border border-sky-400 text-sky-100 text-xs rounded-lg hover:bg-sky-500/40"
                   >
                     <Check size={12} /> Save
                   </button>
@@ -95,7 +95,7 @@ export const StatusWindow: React.FC = () => {
                       setEditedJob(player.job);
                       setIsEditingProfile(true);
                     }}
-                    className="text-slate-400 hover:text-violet-300 transition-colors p-1"
+                    className="text-slate-400 hover:text-sky-300 transition-colors p-1"
                     title="Edit Name & Job"
                     aria-label="Edit Name & Job"
                   >
@@ -105,7 +105,7 @@ export const StatusWindow: React.FC = () => {
 
                 <div className="flex flex-wrap items-center gap-2 mt-0.5">
                   <span className="text-xs text-slate-300">
-                    Job: <span className="text-violet-300 font-medium">{player.job}</span>
+                    Job: <span className="text-sky-300 font-medium">{player.job}</span>
                   </span>
                   <span className="text-slate-600">•</span>
                   <span className="text-xs text-amber-300 flex items-center gap-1 font-medium">
@@ -117,12 +117,12 @@ export const StatusWindow: React.FC = () => {
           </div>
 
           {/* Level Circle Display */}
-          <div className="flex flex-col items-center justify-center p-2.5 px-3 rounded-xl bg-violet-950/40 border border-violet-500/20 min-w-[68px] shadow-inner">
-            <span className="text-[10px] text-violet-300 font-medium">LEVEL</span>
-            <span className="font-bold text-2xl text-white leading-none my-0.5 text-glow-violet">
+          <div className="flex flex-col items-center justify-center p-2.5 px-3 rounded-xl bg-sky-950/50 border border-sky-400/35 min-w-[68px] shadow-[0_0_16px_rgba(14,165,233,0.2)]">
+            <span className="text-[10px] text-sky-300 font-medium">LEVEL</span>
+            <span className="font-bold text-2xl text-white leading-none my-0.5 text-glow-blue">
               {player.level}
             </span>
-            <span className="text-[9px] text-slate-400">
+            <span className="text-[9px] text-slate-300">
               {player.rank}-Rank
             </span>
           </div>
@@ -144,8 +144,8 @@ export const StatusWindow: React.FC = () => {
             sublabel="Deep Focus"
             current={player.mp}
             max={player.maxMp}
-            color="sky"
-            icon={<Activity size={13} className="text-sky-400" />}
+            color="cyan"
+            icon={<Activity size={13} className="text-cyan-400" />}
           />
 
           <VitalBar
@@ -153,27 +153,27 @@ export const StatusWindow: React.FC = () => {
             sublabel="Progress"
             current={player.currentXP}
             max={requiredXp}
-            color="violet"
-            icon={<Flame size={13} className="text-violet-400" />}
+            color="blue"
+            icon={<Flame size={13} className="text-sky-400" />}
           />
         </div>
       </HudCard>
 
       {/* Unspent Stat Points Banner */}
       {player.unspentStatPoints > 0 ? (
-        <div className="p-3 bg-gradient-to-r from-violet-600/25 via-purple-600/15 to-transparent border border-violet-500/40 rounded-xl shadow-[0_0_20px_rgba(139,92,246,0.2)] animate-pulse">
+        <div className="p-3 bg-gradient-to-r from-sky-500/25 via-blue-500/15 to-transparent border border-sky-400/50 rounded-xl shadow-[0_0_22px_rgba(14,165,233,0.28)] animate-pulse">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-violet-400 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />
               <span className="font-semibold text-xs text-white">
                 Unspent Stat Points:
               </span>
             </div>
-            <span className="font-bold text-base text-violet-300 text-glow-violet">
+            <span className="font-bold text-base text-sky-300 text-glow-blue">
               +{player.unspentStatPoints} PTS
             </span>
           </div>
-          <p className="text-[11px] text-slate-300 mt-0.5">
+          <p className="text-[11px] text-slate-200 mt-0.5">
             Tap the glowing (+) buttons in the grid below to assign points.
           </p>
         </div>
@@ -184,14 +184,14 @@ export const StatusWindow: React.FC = () => {
         <span className="font-semibold text-xs text-slate-400 tracking-wide uppercase">
           Attributes
         </span>
-        <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-lg border border-white/[0.06]">
+        <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-lg border border-white/[0.08]">
           {(['both', 'chart', 'grid'] as const).map((m) => (
             <button
               key={m}
               onClick={() => setViewMode(m)}
-              className={`px-2.5 py-0.5 text-[11px] rounded-md transition-all ${
+              className={`px-2.5 py-0.5 text-[11px] rounded-md transition-all duration-200 ${
                 viewMode === m
-                  ? 'bg-violet-600/40 text-violet-200 font-medium shadow-sm'
+                  ? 'bg-sky-500/35 text-sky-100 font-medium shadow-[0_0_12px_rgba(56,189,248,0.3)]'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -201,52 +201,55 @@ export const StatusWindow: React.FC = () => {
         </div>
       </div>
 
-      {/* Radar Chart Card */}
-      {(viewMode === 'both' || viewMode === 'chart') && (
-        <HudCard variant="violet" className="p-3 pt-4 flex flex-col items-center">
-          <RadarChart stats={player.stats} size={250} />
-          <div className="mt-1 text-center">
-            <span className="text-[11px] text-slate-400">
-              Total Stat Points:{' '}
-              <strong className="text-violet-300 font-mono">
-                {Object.values(player.stats).reduce((a, b) => a + b, 0)}
-              </strong>
-            </span>
-          </div>
-        </HudCard>
-      )}
+      {/* Attributes Content with Smooth Sub-Tab Transition */}
+      <div key={viewMode} className="flex flex-col gap-3.5 animate-subtab-fade">
+        {/* Radar Chart Card */}
+        {(viewMode === 'both' || viewMode === 'chart') && (
+          <HudCard variant="blue" className="p-3 pt-4 flex flex-col items-center">
+            <RadarChart stats={player.stats} size={250} />
+            <div className="mt-1 text-center">
+              <span className="text-[11px] text-slate-400">
+                Total Stat Points:{' '}
+                <strong className="text-sky-300 font-mono">
+                  {Object.values(player.stats).reduce((a, b) => a + b, 0)}
+                </strong>
+              </span>
+            </div>
+          </HudCard>
+        )}
 
-      {/* Numeric Stat Grid Card */}
-      {(viewMode === 'both' || viewMode === 'grid') && (
-        <HudCard variant="violet" className="p-3 pt-3">
-          <StatGrid
-            stats={player.stats}
-            unspentPoints={player.unspentStatPoints}
-            onAllocate={allocateStatPoint}
-          />
-        </HudCard>
-      )}
+        {/* Numeric Stat Grid Card */}
+        {(viewMode === 'both' || viewMode === 'grid') && (
+          <HudCard variant="blue" className="p-3 pt-3">
+            <StatGrid
+              stats={player.stats}
+              unspentPoints={player.unspentStatPoints}
+              onAllocate={allocateStatPoint}
+            />
+          </HudCard>
+        )}
+      </div>
 
       {/* Minimal Collapsible Simulation Drawer */}
       <div className="pt-1">
         <button
           onClick={() => setShowDevTools(!showDevTools)}
-          className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs text-slate-500 hover:text-slate-300 transition-colors"
+          className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.02] border border-white/[0.05] text-xs text-slate-500 hover:text-slate-300 transition-colors"
         >
           <span>Simulation Controls (XP / Level Testing)</span>
           {showDevTools ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
 
         {showDevTools && (
-          <HudCard variant="default" className="p-3 mt-2 border-white/[0.06]">
+          <HudCard variant="default" className="p-3 mt-2 border-white/[0.06] animate-subtab-fade">
             <div className="grid grid-cols-3 gap-2">
-              <GlowButton variant="violet" size="sm" onClick={() => addXP(50)}>
+              <GlowButton variant="blue" size="sm" onClick={() => addXP(50)}>
                 +50 XP
               </GlowButton>
-              <GlowButton variant="violet" size="sm" onClick={() => addXP(150)}>
+              <GlowButton variant="blue" size="sm" onClick={() => addXP(150)}>
                 +150 XP
               </GlowButton>
-              <GlowButton variant="violet" size="sm" onClick={() => addXP(requiredXp)}>
+              <GlowButton variant="blue" size="sm" onClick={() => addXP(requiredXp)}>
                 +1 Level
               </GlowButton>
             </div>

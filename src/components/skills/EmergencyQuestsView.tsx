@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import type { Quest } from '../../types/system';
+import { GAME_RULES } from '../../config/gameRules';
 import { HudCard } from '../common/HudCard';
 import { GlowButton } from '../common/GlowButton';
-import { AlertTriangle, Clock, Skull, Plus, Check, Trash2 } from 'lucide-react';
+import { AlertTriangle, Clock, Skull, Plus, Check, Trash2, Lock } from 'lucide-react';
 import { useHaptics } from '../../hooks/useHaptics';
 
 interface EmergencyQuestsViewProps {
   quests: Quest[];
   onIncrement: (questId: string, amount?: number) => void;
-  onAddQuest: (questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount'>) => void;
+  onAddQuest: (
+    questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount' | 'xpReward' | 'goldReward'>
+  ) => void;
   onDeleteQuest: (questId: string) => void;
 }
 
@@ -26,10 +29,10 @@ export const EmergencyQuestsView: React.FC<EmergencyQuestsViewProps> = ({
   const [targetCount, setTargetCount] = useState<number>(20);
   const [unit, setUnit] = useState('hours');
   const [step, setStep] = useState<number>(1);
-  const [xpReward, setXpReward] = useState<number>(500);
-  const [goldReward, setGoldReward] = useState<number>(500);
   const [penaltyHp, setPenaltyHp] = useState<number>(60);
   const [penaltyGold, setPenaltyGold] = useState<number>(100);
+
+  const systemRewards = GAME_RULES.calculateEmergencyQuestReward(isBoss, targetCount, step);
 
   // Live countdown helper
   const [now, setNow] = useState(Date.now());
@@ -62,8 +65,6 @@ export const EmergencyQuestsView: React.FC<EmergencyQuestsViewProps> = ({
       targetCount,
       unit,
       step,
-      xpReward,
-      goldReward,
       penaltyHp,
       penaltyGold,
       deadline: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
@@ -148,7 +149,7 @@ export const EmergencyQuestsView: React.FC<EmergencyQuestsViewProps> = ({
               <div className="grid grid-cols-2 gap-2 my-2.5 p-2 px-2.5 bg-black/40 border border-white/[0.06] rounded-xl text-[11px]">
                 <div className="flex items-center gap-1 text-slate-300">
                   <span className="text-emerald-400 font-medium">Reward:</span>
-                  <strong className="text-violet-300 font-mono">+{quest.xpReward} XP</strong>
+                  <strong className="text-sky-300 font-mono">+{quest.xpReward} XP</strong>
                   <strong className="text-amber-300 font-mono">+{quest.goldReward} G</strong>
                 </div>
                 <div className="flex items-center gap-1 text-slate-300 justify-end">
@@ -178,7 +179,7 @@ export const EmergencyQuestsView: React.FC<EmergencyQuestsViewProps> = ({
                       isCompleted
                         ? 'bg-gradient-to-r from-emerald-600 to-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]'
                         : isBossQuest
-                        ? 'bg-gradient-to-r from-rose-600 via-purple-600 to-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.4)]'
+                        ? 'bg-gradient-to-r from-rose-600 via-sky-500 to-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.4)]'
                         : 'bg-gradient-to-r from-amber-600 to-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.4)]'
                     }`}
                     style={{ width: `${percent}%` }}
@@ -230,8 +231,8 @@ export const EmergencyQuestsView: React.FC<EmergencyQuestsViewProps> = ({
 
       {/* Add Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
-          <div className="relative w-full max-w-md bg-[#140D26]/95 border border-rose-500/30 shadow-[0_0_40px_rgba(244,63,94,0.3)] rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl animate-fadeIn">
+          <div className="relative w-full max-w-md bg-[#081736]/95 border border-rose-500/35 shadow-[0_0_40px_rgba(244,63,94,0.3)] rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/[0.06]">
               <h2 className="font-semibold text-sm text-white">
                 Inscribe Emergency / Boss Trial
@@ -319,24 +320,19 @@ export const EmergencyQuestsView: React.FC<EmergencyQuestsViewProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="text-[11px] text-slate-300 block mb-1">XP Reward</label>
-                  <input
-                    type="number"
-                    value={xpReward}
-                    onChange={(e) => setXpReward(parseInt(e.target.value) || 0)}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-violet-300 font-mono text-xs outline-none"
-                  />
+              {/* Read-Only System Assigned Rewards */}
+              <div className="p-3 rounded-xl bg-black/35 border border-sky-400/20 flex items-center justify-between">
+                <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+                  <Lock size={12} className="text-sky-400" />
+                  <span>System Reward</span>
                 </div>
-                <div>
-                  <label className="text-[11px] text-slate-300 block mb-1">Gold Reward</label>
-                  <input
-                    type="number"
-                    value={goldReward}
-                    onChange={(e) => setGoldReward(parseInt(e.target.value) || 0)}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-amber-300 font-mono text-xs outline-none"
-                  />
+                <div className="flex items-center gap-2 font-mono text-xs">
+                  <span className="text-sky-300 font-medium bg-sky-500/15 px-2 py-0.5 rounded-md border border-sky-400/25">
+                    +{systemRewards.xpReward} XP
+                  </span>
+                  <span className="text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                    +{systemRewards.goldReward} G
+                  </span>
                 </div>
               </div>
 

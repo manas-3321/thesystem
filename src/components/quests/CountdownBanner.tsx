@@ -23,14 +23,14 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
     <div className="flex flex-col gap-2.5 w-full">
       {/* Pinned Countdown HUD Card */}
       <HudCard
-        variant={showUrgentWarning ? 'rose' : 'violet'}
+        variant={showUrgentWarning ? 'rose' : 'blue'}
         className="p-3.5 pt-4"
       >
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <Clock
               size={15}
-              className={showUrgentWarning ? 'text-rose-400 animate-pulse' : 'text-violet-400'}
+              className={showUrgentWarning ? 'text-rose-400 animate-pulse' : 'text-sky-400'}
             />
             <span className="font-medium text-xs text-slate-300">
               Midnight Reset
@@ -42,7 +42,7 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
             className={`font-mono font-semibold text-xs tracking-wider tabular-nums px-3 py-1 rounded-full border ${
               showUrgentWarning
                 ? 'bg-rose-500/20 border-rose-500/40 text-rose-300 animate-pulse'
-                : 'bg-white/[0.04] border-white/10 text-violet-300'
+                : 'bg-sky-500/10 border-sky-400/25 text-sky-300'
             }`}
           >
             {formatted} <span className="text-[10px] text-slate-400 font-normal">remaining</span>
@@ -56,12 +56,12 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
               {allCompleted ? (
                 <CheckCircle2 size={13} className="text-emerald-400" />
               ) : (
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
               )}
               Daily Progress:
             </span>
             <span className="font-mono text-xs tabular-nums text-slate-300">
-              <strong className={allCompleted ? 'text-emerald-400' : 'text-violet-300'}>
+              <strong className={allCompleted ? 'text-emerald-400' : 'text-sky-300'}>
                 {completedCount}
               </strong>{' '}
               / {totalCount} ({percent}%)
@@ -76,7 +76,7 @@ export const CountdownBanner: React.FC<CountdownBannerProps> = ({
                   ? 'bg-gradient-to-r from-emerald-600 to-emerald-400'
                   : showUrgentWarning
                   ? 'bg-gradient-to-r from-rose-600 to-rose-400'
-                  : 'bg-gradient-to-r from-violet-600 to-purple-400'
+                  : 'bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-300 shadow-[0_0_12px_rgba(56,189,248,0.6)]'
               }`}
               style={{ width: `${percent}%` }}
             />

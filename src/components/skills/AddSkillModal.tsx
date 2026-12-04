@@ -54,8 +54,8 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
   const eligiblePrereqs = existingNodes.filter((n) => n.category === category);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
-      <div className="relative w-full max-w-md bg-[#140D26]/95 border border-violet-500/30 shadow-[0_0_40px_rgba(139,92,246,0.3)] rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl animate-fadeIn">
+      <div className="relative w-full max-w-md bg-[#081736]/95 border border-sky-400/40 shadow-[0_0_45px_rgba(14,165,233,0.35)] rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/[0.06]">
           <h2 className="font-semibold text-sm text-white tracking-tight">
             Inscribe Real-World Skill
@@ -80,7 +80,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Handstand, React Native, French A1"
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
             />
           </div>
 
@@ -93,7 +93,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Form, breathing, balance requirements"
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
             />
           </div>
 
@@ -105,7 +105,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-2.5 py-2 text-white text-xs outline-none"
+                className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-2.5 py-2 text-white text-xs outline-none"
               >
                 <option value="Physical">Physical</option>
                 <option value="Technical">Technical</option>
@@ -124,7 +124,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
                 max="4"
                 value={tier}
                 onChange={(e) => setTier(parseInt(e.target.value) || 1)}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
+                className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
               />
             </div>
           </div>
@@ -139,7 +139,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
               required
               value={requiredHours}
               onChange={(e) => setRequiredHours(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
             />
           </div>
 
@@ -150,7 +150,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
             <select
               value={prerequisiteId}
               onChange={(e) => setPrerequisiteId(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-2.5 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-2.5 py-2 text-white text-xs outline-none"
             >
               <option value="">None (Unlock Immediately)</option>
               {eligiblePrereqs.map((p) => (
@@ -169,7 +169,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
               <select
                 value={bonusStat}
                 onChange={(e) => setBonusStat(e.target.value as StatType)}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-2.5 py-2 text-white text-xs outline-none"
+                className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-2.5 py-2 text-white text-xs outline-none"
               >
                 <option value="STR">STR</option>
                 <option value="VIT">VIT</option>
@@ -189,7 +189,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
                 max="20"
                 value={bonusValue}
                 onChange={(e) => setBonusValue(parseInt(e.target.value) || 1)}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-violet-300 font-mono text-xs outline-none"
+                className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-sky-300 font-mono text-xs outline-none"
               />
             </div>
           </div>
@@ -202,7 +202,7 @@ export const AddSkillModal: React.FC<AddSkillModalProps> = ({
             >
               Cancel
             </button>
-            <GlowButton type="submit" variant="violet" size="md" className="flex-1">
+            <GlowButton type="submit" variant="blue" size="md" className="flex-1">
               Inscribe Skill
             </GlowButton>
           </div>

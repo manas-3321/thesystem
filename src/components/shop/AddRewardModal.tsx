@@ -47,8 +47,8 @@ export const AddRewardModal: React.FC<AddRewardModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
-      <div className="relative w-full max-w-md bg-[#140D26]/95 border border-violet-500/30 shadow-[0_0_40px_rgba(139,92,246,0.3)] rounded-2xl p-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl animate-fadeIn">
+      <div className="relative w-full max-w-md bg-[#081736]/95 border border-sky-400/40 shadow-[0_0_45px_rgba(14,165,233,0.35)] rounded-2xl p-5">
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/[0.06]">
           <h2 className="font-semibold text-sm text-white tracking-tight">
             Inscribe Custom Reward
@@ -97,7 +97,7 @@ export const AddRewardModal: React.FC<AddRewardModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. 1 Hour Gaming, Movie Night, Pizza"
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
             />
           </div>
 
@@ -110,7 +110,7 @@ export const AddRewardModal: React.FC<AddRewardModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Play favorite game completely guilt-free"
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
             />
           </div>
 
@@ -136,7 +136,7 @@ export const AddRewardModal: React.FC<AddRewardModalProps> = ({
             >
               Cancel
             </button>
-            <GlowButton type="submit" variant="violet" size="md" className="flex-1">
+            <GlowButton type="submit" variant="blue" size="md" className="flex-1">
               Add to Vault
             </GlowButton>
           </div>

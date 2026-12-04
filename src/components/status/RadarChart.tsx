@@ -48,13 +48,13 @@ export const RadarChart: React.FC<RadarChartProps> = ({ stats, size = 260, class
         viewBox={`0 0 ${size} ${size}`}
       >
         <defs>
-          <filter id="radarVioletGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id="radarBlueGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3.5" result="blur" />
             <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
-          <linearGradient id="radarFillGradViolet" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#C084FC" stopOpacity="0.15" />
+          <linearGradient id="radarFillGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.52" />
+            <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.18" />
           </linearGradient>
         </defs>
 
@@ -64,7 +64,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ stats, size = 260, class
             key={idx}
             points={points}
             fill="none"
-            stroke="rgba(167, 139, 250, 0.2)"
+            stroke="rgba(56, 189, 248, 0.25)"
             strokeWidth={idx === gridPolygons.length - 1 ? 1.2 : 0.6}
             strokeDasharray={idx < gridPolygons.length - 1 ? '4,4' : 'none'}
           />
@@ -80,7 +80,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ stats, size = 260, class
               y1={center}
               x2={x}
               y2={y}
-              stroke="rgba(167, 139, 250, 0.18)"
+              stroke="rgba(56, 189, 248, 0.22)"
               strokeWidth="0.8"
             />
           );
@@ -89,10 +89,10 @@ export const RadarChart: React.FC<RadarChartProps> = ({ stats, size = 260, class
         {/* Data Filled Polygon */}
         <polygon
           points={dataPolygon}
-          fill="url(#radarFillGradViolet)"
-          stroke="#A78BFA"
+          fill="url(#radarFillGradBlue)"
+          stroke="#38BDF8"
           strokeWidth="2"
-          filter="url(#radarVioletGlow)"
+          filter="url(#radarBlueGlow)"
           className="transition-all duration-500 ease-out"
         />
 
@@ -107,9 +107,9 @@ export const RadarChart: React.FC<RadarChartProps> = ({ stats, size = 260, class
               cy={pt.y}
               r="4"
               fill={meta.color}
-              stroke="#090514"
+              stroke="#040B1A"
               strokeWidth="1.5"
-              filter="url(#radarVioletGlow)"
+              filter="url(#radarBlueGlow)"
               className="transition-all duration-500 ease-out"
             />
           );

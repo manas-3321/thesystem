@@ -43,11 +43,11 @@ export const QuestCard: React.FC<QuestCardProps> = ({
 
   return (
     <HudCard
-      variant={isCompleted ? 'default' : 'violet'}
+      variant={isCompleted ? 'default' : 'blue'}
       className={`p-3.5 transition-all duration-300 ${
         isCompleted
           ? 'border-emerald-500/30 bg-[#0E1F18]/40'
-          : 'hover:border-violet-400/30'
+          : 'hover:border-sky-400/45'
       }`}
     >
       {/* Top Header: Stat Badge & Action Icons */}
@@ -66,7 +66,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
           </span>
 
           {/* Reward Badges */}
-          <span className="text-[10px] font-mono text-violet-300 font-medium bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20">
+          <span className="text-[10px] font-mono text-sky-300 font-medium bg-sky-500/15 px-2 py-0.5 rounded-md border border-sky-400/25">
             +{quest.xpReward} XP
           </span>
           <span className="text-[10px] font-mono text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
@@ -81,7 +81,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
             disabled={isFirst}
             onClick={onMoveUp}
             aria-label="Move Quest Up"
-            className="p-1 hover:text-violet-300 disabled:opacity-20 transition-colors"
+            className="p-1 hover:text-sky-300 disabled:opacity-20 transition-colors"
           >
             <ArrowUp size={13} />
           </button>
@@ -90,7 +90,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
             disabled={isLast}
             onClick={onMoveDown}
             aria-label="Move Quest Down"
-            className="p-1 hover:text-violet-300 disabled:opacity-20 transition-colors"
+            className="p-1 hover:text-sky-300 disabled:opacity-20 transition-colors"
           >
             <ArrowDown size={13} />
           </button>
@@ -98,7 +98,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
             type="button"
             onClick={() => onEdit(quest)}
             aria-label="Edit Quest"
-            className="p-1 hover:text-violet-300 transition-colors"
+            className="p-1 hover:text-sky-300 transition-colors"
           >
             <Edit2 size={13} />
           </button>
@@ -134,7 +134,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
         <div className="flex justify-between items-center text-xs">
           <span className="text-[11px] text-slate-400">Progress</span>
           <span className="font-mono text-xs tabular-nums text-slate-200">
-            <strong className={isCompleted ? 'text-emerald-400' : 'text-violet-300'}>
+            <strong className={isCompleted ? 'text-emerald-400' : 'text-sky-300'}>
               {quest.currentCount}
             </strong>{' '}
             / {quest.targetCount} <span className="uppercase text-[10px] text-slate-400">{quest.unit}</span> ({percent}%)
@@ -146,7 +146,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
             className={`h-full transition-all duration-300 rounded-full ${
               isCompleted
                 ? 'bg-gradient-to-r from-emerald-600 to-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]'
-                : 'bg-gradient-to-r from-violet-600 to-purple-400 shadow-[0_0_8px_rgba(167,139,250,0.5)]'
+                : 'bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-300 shadow-[0_0_10px_rgba(56,189,248,0.65)]'
             }`}
             style={{ width: `${percent}%` }}
           />
@@ -164,7 +164,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
             <button
               type="button"
               onClick={handleSingleStep}
-              className="px-3 py-2 min-h-[40px] bg-white/[0.03] border border-white/10 hover:border-violet-400/40 text-slate-200 font-mono text-xs rounded-xl font-medium active:scale-95 transition-colors select-none"
+              className="px-3 py-2 min-h-[40px] bg-white/[0.03] border border-white/10 hover:border-sky-400/50 text-slate-200 font-mono text-xs rounded-xl font-medium active:scale-95 transition-colors select-none"
             >
               +1
             </button>
@@ -172,7 +172,7 @@ export const QuestCard: React.FC<QuestCardProps> = ({
             <button
               type="button"
               onClick={handleStep}
-              className="flex-1 py-2 px-4 min-h-[40px] bg-violet-600/25 border border-violet-500/40 hover:bg-violet-600/35 active:bg-violet-600/45 text-violet-200 font-medium text-xs tracking-wide rounded-xl flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(139,92,246,0.2)] active:scale-[0.98] transition-all select-none"
+              className="flex-1 py-2 px-4 min-h-[40px] bg-sky-500/25 border border-sky-400/50 hover:bg-sky-500/35 active:bg-sky-500/45 text-sky-100 font-medium text-xs tracking-wide rounded-xl flex items-center justify-center gap-1.5 shadow-[0_0_18px_rgba(14,165,233,0.28)] active:scale-[0.98] transition-all select-none"
             >
               <Plus size={15} strokeWidth={2.5} />
               <span>+{quest.step} {quest.unit}</span>

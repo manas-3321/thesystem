@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import type { Quest, StatType } from '../../types/system';
 import { GAME_RULES } from '../../config/gameRules';
 import { GlowButton } from '../common/GlowButton';
-import { X } from 'lucide-react';
+import { X, Lock } from 'lucide-react';
 import { useHaptics } from '../../hooks/useHaptics';
 
 interface QuestModalProps {
@@ -16,20 +16,18 @@ interface QuestModalProps {
     targetCount: number;
     unit: string;
     step: number;
-    xpReward: number;
-    goldReward: number;
     type: 'daily';
   }) => void;
 }
 
 const PRESETS = [
-  { title: '100 Push-ups', stat: 'STR' as StatType, target: 100, unit: 'reps', step: 10, xp: 40, gold: 50 },
-  { title: '100 Squats', stat: 'STR' as StatType, target: 100, unit: 'reps', step: 10, xp: 40, gold: 50 },
-  { title: '5km Morning Run', stat: 'AGI' as StatType, target: 5, unit: 'km', step: 1, xp: 45, gold: 55 },
-  { title: '90m Deep Coding', stat: 'INT' as StatType, target: 90, unit: 'mins', step: 15, xp: 60, gold: 70 },
-  { title: 'Read 25 Pages', stat: 'INT' as StatType, target: 25, unit: 'pages', step: 5, xp: 35, gold: 40 },
-  { title: '20m Meditation', stat: 'PER' as StatType, target: 20, unit: 'mins', step: 5, xp: 35, gold: 40 },
-  { title: '8 Hours Sleep', stat: 'VIT' as StatType, target: 8, unit: 'hours', step: 1, xp: 50, gold: 50 },
+  { title: '100 Push-ups', stat: 'STR' as StatType, target: 100, unit: 'reps', step: 10 },
+  { title: '100 Squats', stat: 'STR' as StatType, target: 100, unit: 'reps', step: 10 },
+  { title: '5km Morning Run', stat: 'AGI' as StatType, target: 5, unit: 'km', step: 1 },
+  { title: '90m Deep Coding', stat: 'INT' as StatType, target: 90, unit: 'mins', step: 15 },
+  { title: 'Read 25 Pages', stat: 'INT' as StatType, target: 25, unit: 'pages', step: 5 },
+  { title: '20m Meditation', stat: 'PER' as StatType, target: 20, unit: 'mins', step: 5 },
+  { title: '8 Hours Sleep', stat: 'VIT' as StatType, target: 8, unit: 'hours', step: 1 },
 ];
 
 export const QuestModal: React.FC<QuestModalProps> = ({
@@ -46,8 +44,6 @@ export const QuestModal: React.FC<QuestModalProps> = ({
   const [targetCount, setTargetCount] = useState<number>(100);
   const [unit, setUnit] = useState('reps');
   const [step, setStep] = useState<number>(10);
-  const [xpReward, setXpReward] = useState<number>(40);
-  const [goldReward, setGoldReward] = useState<number>(50);
 
   useEffect(() => {
     if (questToEdit) {
@@ -57,8 +53,6 @@ export const QuestModal: React.FC<QuestModalProps> = ({
       setTargetCount(questToEdit.targetCount);
       setUnit(questToEdit.unit);
       setStep(questToEdit.step);
-      setXpReward(questToEdit.xpReward);
-      setGoldReward(questToEdit.goldReward);
     } else {
       setTitle('');
       setDescription('');
@@ -66,8 +60,6 @@ export const QuestModal: React.FC<QuestModalProps> = ({
       setTargetCount(100);
       setUnit('reps');
       setStep(10);
-      setXpReward(40);
-      setGoldReward(50);
     }
   }, [questToEdit, isOpen]);
 
@@ -80,9 +72,17 @@ export const QuestModal: React.FC<QuestModalProps> = ({
     setTargetCount(p.target);
     setUnit(p.unit);
     setStep(p.step);
-    setXpReward(p.xp);
-    setGoldReward(p.gold);
   };
+
+  // System automatically determines XP & Gold rewards (non-editable by player)
+  const effortChanged =
+    questToEdit &&
+    (targetCount !== questToEdit.targetCount || step !== questToEdit.step);
+
+  const systemRewards =
+    questToEdit && !effortChanged
+      ? { xpReward: questToEdit.xpReward, goldReward: questToEdit.goldReward }
+      : GAME_RULES.calculateDailyQuestReward(targetCount, step);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,8 +96,6 @@ export const QuestModal: React.FC<QuestModalProps> = ({
       targetCount,
       unit: unit.trim() || 'reps',
       step,
-      xpReward,
-      goldReward,
       type: 'daily',
     });
     onClose();
@@ -106,8 +104,8 @@ export const QuestModal: React.FC<QuestModalProps> = ({
   const statList: StatType[] = ['STR', 'VIT', 'AGI', 'INT', 'PER'];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl overflow-y-auto">
-      <div className="relative w-full max-w-md bg-[#140D26]/95 border border-violet-500/30 shadow-[0_0_40px_rgba(139,92,246,0.3)] rounded-2xl p-5 my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl overflow-y-auto animate-fadeIn">
+      <div className="relative w-full max-w-md bg-[#081736]/95 border border-sky-400/40 shadow-[0_0_45px_rgba(14,165,233,0.35)] rounded-2xl p-5 my-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/[0.06]">
           <h2 className="font-semibold text-sm text-white tracking-tight">
@@ -135,7 +133,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => handleApplyPreset(p)}
-                  className="text-[11px] px-2.5 py-1 bg-white/[0.03] border border-white/[0.08] hover:border-violet-400/50 text-slate-300 rounded-lg transition-colors"
+                  className="text-[11px] px-2.5 py-1 bg-white/[0.03] border border-white/[0.08] hover:border-sky-400/55 text-slate-300 rounded-lg transition-colors"
                 >
                   {p.title}
                 </button>
@@ -156,7 +154,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. 100 Push-ups, 60m Coding"
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
             />
           </div>
 
@@ -169,7 +167,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. Build explosive physical endurance"
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
             />
           </div>
 
@@ -188,11 +186,11 @@ export const QuestModal: React.FC<QuestModalProps> = ({
                     onClick={() => setStatReward(statKey)}
                     className={`py-2 px-1 rounded-xl border text-center transition-all ${
                       isSelected
-                        ? 'border-violet-400 bg-violet-600/30 text-white font-semibold shadow-[0_0_10px_rgba(167,139,250,0.3)]'
+                        ? 'border-sky-400 bg-sky-500/30 text-white font-semibold shadow-[0_0_12px_rgba(56,189,248,0.4)]'
                         : 'border-white/[0.06] bg-white/[0.02] text-slate-400 hover:border-white/20'
                     }`}
                   >
-                    <span className="block text-xs" style={{ color: isSelected ? '#A78BFA' : meta.color }}>
+                    <span className="block text-xs" style={{ color: isSelected ? '#38BDF8' : meta.color }}>
                       {statKey}
                     </span>
                   </button>
@@ -212,7 +210,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
                 required
                 value={targetCount}
                 onChange={(e) => setTargetCount(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
+                className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
               />
             </div>
             <div>
@@ -225,7 +223,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 placeholder="reps, mins, km, pages"
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
+                className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white text-xs outline-none"
               />
             </div>
           </div>
@@ -240,38 +238,27 @@ export const QuestModal: React.FC<QuestModalProps> = ({
               required
               value={step}
               onChange={(e) => setStep(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
+              className="w-full bg-black/40 border border-white/10 focus:border-sky-400 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="text-[11px] text-slate-300 block mb-1">
-                XP Reward
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={xpReward}
-                onChange={(e) => setXpReward(Math.max(0, parseInt(e.target.value) || 0))}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-violet-300 font-mono text-xs outline-none"
-              />
+          {/* Read-Only System Assigned Rewards */}
+          <div className="p-3 rounded-xl bg-black/35 border border-sky-400/20 flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+              <Lock size={12} className="text-sky-400" />
+              <span>System Reward</span>
             </div>
-            <div>
-              <label className="text-[11px] text-slate-300 block mb-1">
-                Gold Reward
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={goldReward}
-                onChange={(e) => setGoldReward(Math.max(0, parseInt(e.target.value) || 0))}
-                className="w-full bg-black/40 border border-white/10 focus:border-violet-400 rounded-xl px-3 py-2 text-amber-300 font-mono text-xs outline-none"
-              />
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <span className="text-sky-300 font-medium bg-sky-500/15 px-2 py-0.5 rounded-md border border-sky-400/25">
+                +{systemRewards.xpReward} XP
+              </span>
+              <span className="text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+                +{systemRewards.goldReward} G
+              </span>
             </div>
           </div>
 
-          <div className="pt-3 flex gap-2">
+          <div className="pt-2 flex gap-2">
             <button
               type="button"
               onClick={onClose}
@@ -279,7 +266,7 @@ export const QuestModal: React.FC<QuestModalProps> = ({
             >
               Cancel
             </button>
-            <GlowButton type="submit" variant="violet" size="md" className="flex-1">
+            <GlowButton type="submit" variant="blue" size="md" className="flex-1">
               {questToEdit ? 'Save Changes' : 'Create Quest'}
             </GlowButton>
           </div>

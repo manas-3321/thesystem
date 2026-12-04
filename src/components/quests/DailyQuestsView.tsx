@@ -44,7 +44,9 @@ export const DailyQuestsView: React.FC = () => {
     setIsModalOpen(true);
   };
 
-  const handleSaveQuest = (questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount'>) => {
+  const handleSaveQuest = (
+    questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount' | 'xpReward' | 'goldReward'>
+  ) => {
     if (questToEdit) {
       updateQuest(questToEdit.id, questData);
     } else {
@@ -61,7 +63,7 @@ export const DailyQuestsView: React.FC = () => {
         </h1>
         <button
           onClick={handleOpenAddModal}
-          className="flex items-center gap-1.5 px-3 py-1 bg-violet-600/25 hover:bg-violet-600/35 border border-violet-500/40 text-violet-200 font-medium text-xs rounded-full transition-colors shadow-sm"
+          className="flex items-center gap-1.5 px-3 py-1 bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-100 font-medium text-xs rounded-full transition-colors shadow-[0_0_14px_rgba(56,189,248,0.2)]"
         >
           <Plus size={14} />
           <span>New Quest</span>
@@ -136,7 +138,7 @@ export const DailyQuestsView: React.FC = () => {
             <p className="text-slate-400 text-sm">
               No daily quests registered.
             </p>
-            <GlowButton variant="violet" size="sm" onClick={handleOpenAddModal} className="mt-3">
+            <GlowButton variant="blue" size="sm" onClick={handleOpenAddModal} className="mt-3">
               Add First Quest
             </GlowButton>
           </HudCard>

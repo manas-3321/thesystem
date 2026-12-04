@@ -34,21 +34,21 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl animate-fadeIn">
       {/* Outer Glow & Holographic Card */}
-      <div className="relative w-full max-w-sm bg-[#150D29]/90 border border-violet-500/40 shadow-[0_0_50px_rgba(139,92,246,0.4)] rounded-2xl p-6 overflow-hidden">
-        {/* Soft Violet Orb Ambient */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 bg-violet-600/30 blur-2xl pointer-events-none" />
+      <div className="relative w-full max-w-sm bg-[#081736]/95 border border-sky-400/50 shadow-[0_0_55px_rgba(14,165,233,0.48)] rounded-2xl p-6 overflow-hidden">
+        {/* Bright Blue Orb Ambient */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-52 h-24 bg-sky-500/35 blur-2xl pointer-events-none" />
 
         {/* System Header Tag */}
         <div className="flex items-center justify-center gap-2 mb-3">
-          <Sparkles size={14} className="text-violet-400" />
-          <span className="text-xs font-semibold tracking-wider text-violet-300 uppercase">
+          <Sparkles size={14} className="text-sky-400" />
+          <span className="text-xs font-semibold tracking-wider text-sky-300 uppercase">
             System Notification
           </span>
         </div>
 
         {/* Large "LEVEL UP!" Title */}
         <div className="text-center my-2">
-          <h2 className="font-bold text-3xl text-white tracking-tight text-glow-violet">
+          <h2 className="font-bold text-3xl text-white tracking-tight text-glow-blue">
             Level Up!
           </h2>
           <p className="text-xs text-slate-300 mt-1">
@@ -63,13 +63,13 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
             <span className="font-semibold text-lg text-slate-300">Lv. {oldLevel}</span>
           </div>
 
-          <div className="flex items-center text-violet-400">
+          <div className="flex items-center text-sky-400">
             <ArrowRight size={18} />
           </div>
 
           <div className="flex flex-col items-center">
-            <span className="text-[10px] text-violet-300">NEW LEVEL</span>
-            <span className="font-bold text-2xl text-violet-300 text-glow-violet">
+            <span className="text-[10px] text-sky-300">NEW LEVEL</span>
+            <span className="font-bold text-2xl text-sky-300 text-glow-blue">
               Lv. {newLevel}
             </span>
           </div>
@@ -77,12 +77,12 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
 
         {/* Rewards Breakdown */}
         <div className="space-y-2 mb-6">
-          <div className="flex items-center justify-between p-2.5 bg-violet-600/20 border border-violet-500/30 rounded-xl">
+          <div className="flex items-center justify-between p-2.5 bg-sky-500/20 border border-sky-400/35 rounded-xl">
             <div className="flex items-center gap-2">
-              <Zap size={16} className="text-violet-300" />
+              <Zap size={16} className="text-sky-300" />
               <span className="text-xs text-slate-200">Stat Points</span>
             </div>
-            <span className="font-semibold text-sm text-violet-300">
+            <span className="font-semibold text-sm text-sky-300">
               +{pointsGranted} Points
             </span>
           </div>
@@ -106,7 +106,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
         </div>
 
         {/* Confirm Action */}
-        <GlowButton fullWidth variant="violet" size="lg" onClick={handleClose}>
+        <GlowButton fullWidth variant="blue" size="lg" onClick={handleClose}>
           Confirm
         </GlowButton>
       </div>

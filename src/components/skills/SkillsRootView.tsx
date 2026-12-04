@@ -40,12 +40,12 @@ export const SkillsRootView: React.FC = () => {
       </div>
 
       {/* Segmented Sub-Tab Control */}
-      <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.06] px-1">
+      <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.08] px-1">
         <button
           onClick={() => setActiveSubTab('skills')}
-          className={`flex-1 py-1.5 text-xs rounded-lg transition-all text-center ${
+          className={`flex-1 py-1.5 text-xs rounded-lg transition-all duration-200 text-center ${
             activeSubTab === 'skills'
-              ? 'bg-violet-600/35 text-violet-200 font-medium shadow-sm'
+              ? 'bg-sky-500/30 text-sky-100 font-medium shadow-[0_0_12px_rgba(56,189,248,0.28)]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -53,9 +53,9 @@ export const SkillsRootView: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveSubTab('runes')}
-          className={`flex-1 py-1.5 text-xs rounded-lg transition-all text-center ${
+          className={`flex-1 py-1.5 text-xs rounded-lg transition-all duration-200 text-center ${
             activeSubTab === 'runes'
-              ? 'bg-violet-600/35 text-violet-200 font-medium shadow-sm'
+              ? 'bg-sky-500/30 text-sky-100 font-medium shadow-[0_0_12px_rgba(56,189,248,0.28)]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -63,9 +63,9 @@ export const SkillsRootView: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveSubTab('emergency')}
-          className={`flex-1 py-1.5 text-xs rounded-lg transition-all text-center ${
+          className={`flex-1 py-1.5 text-xs rounded-lg transition-all duration-200 text-center ${
             activeSubTab === 'emergency'
-              ? 'bg-violet-600/35 text-violet-200 font-medium shadow-sm'
+              ? 'bg-sky-500/30 text-sky-100 font-medium shadow-[0_0_12px_rgba(56,189,248,0.28)]'
               : 'text-slate-400 hover:text-slate-200'
           }`}
         >
@@ -73,31 +73,33 @@ export const SkillsRootView: React.FC = () => {
         </button>
       </div>
 
-      {/* Main Content */}
-      {activeSubTab === 'skills' && (
-        <SkillTreeCanvas
-          nodes={skillNodes}
-          onSelectNode={(node) => setSelectedNode(node)}
-          onAddSkill={() => setIsAddSkillModalOpen(true)}
-        />
-      )}
+      {/* Main Content with Smooth Sub-Tab Transition */}
+      <div key={activeSubTab} className="animate-subtab-fade">
+        {activeSubTab === 'skills' && (
+          <SkillTreeCanvas
+            nodes={skillNodes}
+            onSelectNode={(node) => setSelectedNode(node)}
+            onAddSkill={() => setIsAddSkillModalOpen(true)}
+          />
+        )}
 
-      {activeSubTab === 'runes' && (
-        <RuneMatrix
-          runes={runes}
-          playerGold={player.gold}
-          onUnlockRune={unlockRune}
-        />
-      )}
+        {activeSubTab === 'runes' && (
+          <RuneMatrix
+            runes={runes}
+            playerGold={player.gold}
+            onUnlockRune={unlockRune}
+          />
+        )}
 
-      {activeSubTab === 'emergency' && (
-        <EmergencyQuestsView
-          quests={emergencyQuests}
-          onIncrement={incrementEmergencyQuest}
-          onAddQuest={addEmergencyQuest}
-          onDeleteQuest={deleteEmergencyQuest}
-        />
-      )}
+        {activeSubTab === 'emergency' && (
+          <EmergencyQuestsView
+            quests={emergencyQuests}
+            onIncrement={incrementEmergencyQuest}
+            onAddQuest={addEmergencyQuest}
+            onDeleteQuest={deleteEmergencyQuest}
+          />
+        )}
+      </div>
 
       {/* Modals */}
       <SkillNodeModal

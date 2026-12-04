@@ -44,10 +44,10 @@ export const RuneMatrix: React.FC<RuneMatrixProps> = ({
           return (
             <HudCard
               key={rune.id}
-              variant={isUnlocked ? 'violet' : 'default'}
+              variant={isUnlocked ? 'blue' : 'default'}
               className={`p-3.5 flex items-center justify-between gap-3 transition-all ${
                 isUnlocked
-                  ? 'border-violet-500/40 bg-violet-950/20 shadow-[0_0_20px_rgba(139,92,246,0.15)]'
+                  ? 'border-sky-400/50 bg-sky-950/25 shadow-[0_0_22px_rgba(14,165,233,0.22)]'
                   : 'opacity-65 hover:opacity-90'
               }`}
             >
@@ -55,7 +55,7 @@ export const RuneMatrix: React.FC<RuneMatrixProps> = ({
                 <div
                   className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-xl border ${
                     isUnlocked
-                      ? 'bg-violet-600/25 border-violet-400 text-violet-200 shadow-[0_0_15px_rgba(167,139,250,0.4)]'
+                      ? 'bg-sky-500/25 border-sky-400 text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.45)]'
                       : 'bg-black/30 border-white/[0.06] text-slate-500'
                   }`}
                 >
@@ -68,7 +68,7 @@ export const RuneMatrix: React.FC<RuneMatrixProps> = ({
                       {rune.name}
                     </h3>
                     {isUnlocked && (
-                      <span className="text-[10px] text-violet-300 font-medium px-2 py-0.2 rounded-full bg-violet-500/20 border border-violet-400/30 flex items-center gap-1">
+                      <span className="text-[10px] text-sky-300 font-medium px-2 py-0.2 rounded-full bg-sky-500/20 border border-sky-400/35 flex items-center gap-1">
                         <Check size={10} /> Active Buff
                       </span>
                     )}
@@ -92,7 +92,7 @@ export const RuneMatrix: React.FC<RuneMatrixProps> = ({
               {/* Action / Status */}
               <div className="shrink-0">
                 {isUnlocked ? (
-                  <div className="w-8 h-8 rounded-full bg-violet-600/20 border border-violet-400/40 flex items-center justify-center text-violet-300">
+                  <div className="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/45 flex items-center justify-center text-sky-300">
                     <Sparkles size={15} />
                   </div>
                 ) : (

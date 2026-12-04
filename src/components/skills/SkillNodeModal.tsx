@@ -28,12 +28,12 @@ export const SkillNodeModal: React.FC<SkillNodeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
-      <div className="relative w-full max-w-sm bg-[#150D29]/95 border border-violet-500/35 shadow-[0_0_40px_rgba(139,92,246,0.35)] rounded-2xl p-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl animate-fadeIn">
+      <div className="relative w-full max-w-sm bg-[#081736]/95 border border-sky-400/45 shadow-[0_0_45px_rgba(14,165,233,0.4)] rounded-2xl p-5">
         {/* Header */}
         <div className="flex items-center justify-between mb-3.5 pb-2 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/30">
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35">
               Tier {node.tier} • {node.category}
             </span>
           </div>
@@ -69,12 +69,12 @@ export const SkillNodeModal: React.FC<SkillNodeModalProps> = ({
 
         {/* Bonus Stat Reward */}
         {node.bonusStat && (
-          <div className="p-2.5 px-3 rounded-xl bg-violet-600/15 border border-violet-500/25 mb-4 flex items-center justify-between text-xs">
+          <div className="p-2.5 px-3 rounded-xl bg-sky-500/15 border border-sky-400/30 mb-4 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-violet-300" />
+              <Sparkles size={14} className="text-sky-300" />
               <span className="text-slate-300">Mastery Attribute Bonus:</span>
             </div>
-            <strong className="text-violet-300 font-mono">
+            <strong className="text-sky-300 font-mono">
               +{node.bonusStat.value} {node.bonusStat.stat}
             </strong>
           </div>
@@ -87,7 +87,7 @@ export const SkillNodeModal: React.FC<SkillNodeModalProps> = ({
               <Clock size={12} /> Practice Hours:
             </span>
             <span className="font-mono text-xs tabular-nums text-slate-200">
-              <strong className={isMastered ? 'text-emerald-400' : 'text-violet-300'}>
+              <strong className={isMastered ? 'text-emerald-400' : 'text-sky-300'}>
                 {node.loggedHours.toFixed(1)}
               </strong>{' '}
               / {node.requiredHours} hrs ({percent}%)
@@ -99,7 +99,7 @@ export const SkillNodeModal: React.FC<SkillNodeModalProps> = ({
               className={`h-full rounded-full transition-all duration-300 ${
                 isMastered
                   ? 'bg-gradient-to-r from-emerald-600 to-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]'
-                  : 'bg-gradient-to-r from-violet-600 to-purple-400 shadow-[0_0_10px_rgba(167,139,250,0.5)]'
+                  : 'bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-300 shadow-[0_0_12px_rgba(56,189,248,0.6)]'
               }`}
               style={{ width: `${percent}%` }}
             />
@@ -116,10 +116,10 @@ export const SkillNodeModal: React.FC<SkillNodeModalProps> = ({
               <GlowButton variant="ghost" size="sm" onClick={() => handleAddHours(0.5)}>
                 +30m
               </GlowButton>
-              <GlowButton variant="violet" size="sm" onClick={() => handleAddHours(1)}>
+              <GlowButton variant="blue" size="sm" onClick={() => handleAddHours(1)}>
                 +1.0 hr
               </GlowButton>
-              <GlowButton variant="violet" size="sm" onClick={() => handleAddHours(2)}>
+              <GlowButton variant="blue" size="sm" onClick={() => handleAddHours(2)}>
                 +2.0 hrs
               </GlowButton>
             </div>

@@ -15,7 +15,7 @@ export const VitalBar: React.FC<VitalBarProps> = ({
   label,
   current,
   max,
-  color = 'violet',
+  color = 'blue',
   icon,
   showPercentage = true,
   sublabel,
@@ -23,33 +23,35 @@ export const VitalBar: React.FC<VitalBarProps> = ({
 }) => {
   const percentage = Math.min(100, Math.max(0, Math.round((current / (max || 1)) * 100)));
 
-  // Normalize legacy colors to violet ambience palette
+  // Normalize colors to bright blue ambience palette
   const normalizedColor = {
     green: 'emerald',
-    blue: 'sky',
-    purple: 'violet',
-    cyan: 'violet',
+    blue: 'blue',
+    purple: 'blue',
+    violet: 'blue',
+    cyan: 'cyan',
     gold: 'amber',
     crimson: 'rose',
     emerald: 'emerald',
     sky: 'sky',
-    violet: 'violet',
     rose: 'rose',
     amber: 'amber',
-  }[color] || 'violet';
+  }[color] || 'blue';
 
   const barStyles = {
     emerald: 'bg-gradient-to-r from-emerald-600 to-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.5)]',
-    sky: 'bg-gradient-to-r from-blue-600 to-sky-400 shadow-[0_0_12px_rgba(96,165,250,0.5)]',
-    violet: 'bg-gradient-to-r from-violet-600 to-purple-400 shadow-[0_0_12px_rgba(167,139,250,0.5)]',
+    sky: 'bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-300 shadow-[0_0_14px_rgba(56,189,248,0.65)]',
+    blue: 'bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-300 shadow-[0_0_14px_rgba(56,189,248,0.65)]',
+    cyan: 'bg-gradient-to-r from-sky-500 to-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.65)]',
     rose: 'bg-gradient-to-r from-rose-600 to-rose-400 shadow-[0_0_12px_rgba(244,63,94,0.5)]',
     amber: 'bg-gradient-to-r from-amber-600 to-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.5)]',
   }[normalizedColor];
 
   const textColor = {
     emerald: 'text-emerald-400',
-    sky: 'text-sky-400',
-    violet: 'text-violet-300',
+    sky: 'text-sky-300',
+    blue: 'text-sky-300',
+    cyan: 'text-cyan-300',
     rose: 'text-rose-400',
     amber: 'text-amber-400',
   }[normalizedColor];

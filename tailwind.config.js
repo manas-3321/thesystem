@@ -8,17 +8,17 @@ export default {
     extend: {
       colors: {
         system: {
-          bg: "#090514",
-          surface: "rgba(22, 13, 38, 0.6)",
+          bg: "#040B1A",
+          surface: "rgba(9, 24, 56, 0.6)",
           glass: "rgba(255, 255, 255, 0.04)",
-          glassBorder: "rgba(255, 255, 255, 0.09)",
-          glassBorderHover: "rgba(167, 139, 250, 0.35)",
-          violet: "#8B5CF6",
-          violetLight: "#A78BFA",
-          violetDark: "#1E1138",
-          purple: "#C084FC",
+          glassBorder: "rgba(56, 189, 248, 0.16)",
+          glassBorderHover: "rgba(56, 189, 248, 0.45)",
+          blue: "#0EA5E9",
+          blueLight: "#38BDF8",
+          blueBright: "#00D4FF",
+          blueDark: "#0B204A",
           emerald: "#34D399",
-          sky: "#60A5FA",
+          sky: "#38BDF8",
           amber: "#FBBF24",
           rose: "#F43F5E",
         }
@@ -29,7 +29,7 @@ export default {
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)',
-        'violet-glow': '0 0 24px rgba(139, 92, 246, 0.3)',
+        'blue-glow': '0 0 26px rgba(14, 165, 233, 0.35)',
         'rose-glow': '0 0 24px rgba(244, 63, 94, 0.3)',
         'amber-glow': '0 0 24px rgba(251, 191, 36, 0.25)',
       },
@@ -38,11 +38,14 @@ export default {
         'subtle-float': 'subtleFloat 6s ease-in-out infinite',
         'shake': 'shake 0.4s ease-in-out',
         'fadeIn': 'fadeIn 0.25s ease-out',
+        'tab-slide-right': 'tabSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'tab-slide-left': 'tabSlideLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'subtab-fade': 'subTabFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       keyframes: {
         pulseGlow: {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.8' },
+          '0%, 100%': { opacity: '0.45' },
+          '50%': { opacity: '0.9' },
         },
         subtleFloat: {
           '0%, 100%': { transform: 'translateY(0)' },
@@ -56,6 +59,18 @@ export default {
         fadeIn: {
           '0%': { opacity: '0', transform: 'scale(0.98)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        tabSlideRight: {
+          '0%': { opacity: '0', transform: 'translate3d(22px, 0, 0) scale(0.985)' },
+          '100%': { opacity: '1', transform: 'translate3d(0, 0, 0) scale(1)' },
+        },
+        tabSlideLeft: {
+          '0%': { opacity: '0', transform: 'translate3d(-22px, 0, 0) scale(0.985)' },
+          '100%': { opacity: '1', transform: 'translate3d(0, 0, 0) scale(1)' },
+        },
+        subTabFade: {
+          '0%': { opacity: '0', transform: 'translate3d(0, 8px, 0) scale(0.99)' },
+          '100%': { opacity: '1', transform: 'translate3d(0, 0, 0) scale(1)' },
         },
       }
     },

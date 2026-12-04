@@ -41,6 +41,7 @@ interface SystemStore {
   isMuted: boolean;
   bgmPlaying: boolean;
   bgmVolume: number;
+  bgmAutoplayBlocked: boolean;
   levelUpModal: LevelUpInfo | null;
   statIncreaseNotice: StatIncreaseNotice | null;
   forceUnderThreeHoursSim: boolean;
@@ -62,6 +63,7 @@ interface SystemStore {
   toggleBgm: () => void;
   setBgmPlaying: (playing: boolean) => void;
   setBgmVolume: (volume: number) => void;
+  setBgmAutoplayBlocked: (blocked: boolean) => void;
   importFullBackup: (data: Partial<SystemStore>) => boolean;
   updatePlayerProfile: (updates: Partial<Pick<Player, 'name' | 'job'>>) => void;
   allocateStatPoint: (stat: StatType) => boolean;
@@ -71,8 +73,13 @@ interface SystemStore {
 
   // Quest Actions
   incrementQuest: (questId: string, customAmount?: number) => void;
-  addCustomQuest: (questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount'>) => void;
-  updateQuest: (questId: string, updates: Partial<Quest>) => void;
+  addCustomQuest: (
+    questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount' | 'xpReward' | 'goldReward'>
+  ) => void;
+  updateQuest: (
+    questId: string,
+    updates: Partial<Omit<Quest, 'id' | 'createdAt' | 'xpReward' | 'goldReward'>>
+  ) => void;
   deleteQuest: (questId: string) => void;
   reorderQuests: (fromIndex: number, toIndex: number) => void;
   completePenaltyQuest: () => void;
@@ -99,7 +106,9 @@ interface SystemStore {
 
   // Phase 4: Emergency & Boss Quests Actions
   incrementEmergencyQuest: (questId: string, amount?: number) => void;
-  addEmergencyQuest: (questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount'>) => void;
+  addEmergencyQuest: (
+    questData: Omit<Quest, 'id' | 'createdAt' | 'completed' | 'currentCount' | 'xpReward' | 'goldReward'>
+  ) => void;
   deleteEmergencyQuest: (questId: string) => void;
 
   resetToDefaults: () => void;
@@ -124,6 +133,7 @@ export const useSystemStore = create<SystemStore>()(
       isMuted: false,
       bgmPlaying: true,
       bgmVolume: 0.35,
+      bgmAutoplayBlocked: false,
       levelUpModal: null,
       statIncreaseNotice: null,
       forceUnderThreeHoursSim: false,
@@ -151,16 +161,26 @@ export const useSystemStore = create<SystemStore>()(
       },
 
       toggleBgm: () => {
-        set((s) => ({ bgmPlaying: !s.bgmPlaying }));
+        set((s) => {
+          // If browser blocked initial autoplay, tapping toggle should resume instead of turning off
+          if (s.bgmPlaying && s.bgmAutoplayBlocked) {
+            return { bgmPlaying: true, bgmAutoplayBlocked: false };
+          }
+          return { bgmPlaying: !s.bgmPlaying, bgmAutoplayBlocked: false };
+        });
       },
 
       setBgmPlaying: (playing: boolean) => {
-        set({ bgmPlaying: playing });
+        set({ bgmPlaying: playing, bgmAutoplayBlocked: false });
       },
 
       setBgmVolume: (volume: number) => {
         const clamped = Math.max(0, Math.min(1, volume));
         set({ bgmVolume: clamped });
+      },
+
+      setBgmAutoplayBlocked: (blocked: boolean) => {
+        set({ bgmAutoplayBlocked: blocked });
       },
 
       importFullBackup: (data: Partial<SystemStore>) => {
@@ -403,8 +423,14 @@ export const useSystemStore = create<SystemStore>()(
 
       addCustomQuest: (questData) => {
         soundEngine.playClick();
+        const { xpReward, goldReward } = GAME_RULES.calculateDailyQuestReward(
+          questData.targetCount,
+          questData.step
+        );
         const newQuest: Quest = {
           ...questData,
+          xpReward,
+          goldReward,
           id: `quest-${Date.now()}`,
           currentCount: 0,
           completed: false,
@@ -419,9 +445,22 @@ export const useSystemStore = create<SystemStore>()(
       updateQuest: (questId, updates) => {
         soundEngine.playClick();
         set((state) => ({
-          dailyQuests: state.dailyQuests.map((q) =>
-            q.id === questId ? { ...q, ...updates } : q
-          ),
+          dailyQuests: state.dailyQuests.map((q) => {
+            if (q.id !== questId) return q;
+            const nextTarget = updates.targetCount ?? q.targetCount;
+            const nextStep = updates.step ?? q.step;
+            const effortChanged = nextTarget !== q.targetCount || nextStep !== q.step;
+            const systemRewards = effortChanged
+              ? GAME_RULES.calculateDailyQuestReward(nextTarget, nextStep)
+              : { xpReward: q.xpReward, goldReward: q.goldReward };
+
+            return {
+              ...q,
+              ...updates,
+              xpReward: systemRewards.xpReward,
+              goldReward: systemRewards.goldReward,
+            };
+          }),
         }));
       },
 
@@ -863,8 +902,15 @@ export const useSystemStore = create<SystemStore>()(
 
       addEmergencyQuest: (questData) => {
         soundEngine.playClick();
+        const { xpReward, goldReward } = GAME_RULES.calculateEmergencyQuestReward(
+          questData.type === 'boss',
+          questData.targetCount,
+          questData.step
+        );
         const newQuest: Quest = {
           ...questData,
+          xpReward,
+          goldReward,
           id: `emer-${Date.now()}`,
           currentCount: 0,
           completed: false,

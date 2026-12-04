@@ -33,14 +33,14 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
     <div className="flex flex-col gap-3 w-full">
       {/* Category Tabs & Add Button */}
       <div className="flex items-center justify-between px-1">
-        <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.06]">
+        <div className="flex items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.08]">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 text-xs rounded-lg transition-all ${
+              className={`px-3 py-1 text-xs rounded-lg transition-all duration-200 ${
                 selectedCategory === cat
-                  ? 'bg-violet-600/35 text-violet-200 font-medium shadow-sm'
+                  ? 'bg-sky-500/30 text-sky-100 font-medium shadow-[0_0_10px_rgba(56,189,248,0.28)]'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -51,7 +51,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
 
         <button
           onClick={onAddSkill}
-          className="flex items-center gap-1 px-3 py-1 bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/30 text-violet-200 text-xs rounded-full transition-colors"
+          className="flex items-center gap-1 px-3 py-1 bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-xs rounded-full transition-colors"
         >
           <Plus size={13} />
           <span>New Skill</span>
@@ -59,15 +59,15 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
       </div>
 
       {/* Tracks Container */}
-      <div className="space-y-4">
+      <div key={selectedCategory} className="space-y-4 animate-subtab-fade">
         {categoriesPresent.map((category) => {
           const catNodes = filteredNodes.filter((n) => n.category === category);
           if (catNodes.length === 0) return null;
 
           return (
-            <HudCard key={category} variant="violet" className="p-4">
+            <HudCard key={category} variant="blue" className="p-4">
               <div className="flex items-center justify-between mb-3 border-b border-white/[0.06] pb-2">
-                <span className="text-xs font-semibold text-violet-300 uppercase tracking-wide">
+                <span className="text-xs font-semibold text-sky-300 uppercase tracking-wide">
                   {category} Mastery Track
                 </span>
                 <span className="text-[10px] text-slate-400 font-mono">
@@ -91,7 +91,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                             isMastered
                               ? 'bg-emerald-500/60 shadow-[0_0_8px_rgba(52,211,153,0.5)]'
                               : node.unlocked
-                              ? 'bg-violet-500/30'
+                              ? 'bg-sky-400/40'
                               : 'bg-white/[0.06]'
                           }`}
                         />
@@ -108,7 +108,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                           isMastered
                             ? 'bg-emerald-950/20 border-emerald-500/30 hover:border-emerald-400'
                             : node.unlocked
-                            ? 'bg-white/[0.03] border-white/10 hover:border-violet-400/40 shadow-sm'
+                            ? 'bg-white/[0.03] border-white/10 hover:border-sky-400/50 shadow-sm'
                             : 'bg-black/30 border-white/[0.04] opacity-50 cursor-pointer'
                         }`}
                       >
@@ -129,7 +129,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                                 cy="18"
                                 r="15"
                                 fill="transparent"
-                                stroke={isMastered ? '#34D399' : '#8B5CF6'}
+                                stroke={isMastered ? '#34D399' : '#38BDF8'}
                                 strokeWidth="2.5"
                                 strokeDasharray="94.2"
                                 strokeDashoffset={94.2 - (94.2 * percent) / 100}
@@ -143,7 +143,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                               ) : isLocked ? (
                                 <Lock size={13} className="text-slate-500" />
                               ) : (
-                                <Zap size={13} className="text-violet-300" />
+                                <Zap size={13} className="text-sky-300" />
                               )}
                             </div>
                           </div>
@@ -170,7 +170,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                             className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full border shrink-0 ${
                               isMastered
                                 ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                                : 'bg-violet-500/10 border-violet-500/20 text-violet-300'
+                                : 'bg-sky-500/15 border-sky-400/30 text-sky-300'
                             }`}
                           >
                             +{node.bonusStat.value} {node.bonusStat.stat}
